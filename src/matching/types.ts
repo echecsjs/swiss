@@ -1,10 +1,10 @@
 /**
- * Label enum for blossom labels used during augmentation.
- *
- * Ported from bbpPairings vertex labelling conventions.
- *
- * @internal Not part of the public API.
- */
+Label enum for blossom labels used during augmentation.
+
+Ported from bbpPairings vertex labelling conventions.
+
+@internal Not part of the public API.
+*/
 enum Label {
   /**
   Exposed vertex with positive dual — root of alternating tree.

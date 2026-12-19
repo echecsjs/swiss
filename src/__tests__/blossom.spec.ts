@@ -1,7 +1,7 @@
 /**
- * Unit tests for the weighted blossom matching algorithm.
- * Test cases from mwmatching.py by Joris van Rantwijk.
- */
+Unit tests for the weighted blossom matching algorithm.
+Test cases from mwmatching.py by Joris van Rantwijk.
+*/
 import { describe, expect, it } from 'vitest';
 
 import { maxWeightMatching } from '../blossom.js';

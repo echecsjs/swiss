@@ -1,14 +1,14 @@
 /**
- * FIDE Dutch pairing fixture tests.
- *
- * Test cases sourced from bbpPairings (Apache 2.0):
- * https://github.com/BieremaBoyzProgramming/bbpPairings/tree/main/test/tests
- *
- * Fixture files live in src/__tests__/fixtures/ (copied from @echecs/trf).
- *
- * Tests verify exact FIDE-correct pairings produced by the full C.04.3
- * implementation.
- */
+FIDE Dutch pairing fixture tests.
+
+Test cases sourced from bbpPairings (Apache 2.0):
+https://github.com/BieremaBoyzProgramming/bbpPairings/tree/main/test/tests
+
+Fixture files live in src/__tests__/fixtures/ (copied from @echecs/trf).
+
+Tests verify exact FIDE-correct pairings produced by the full C.04.3
+implementation.
+*/
 import { parse } from '@echecs/trf';
 import { describe, expect, it } from 'vitest';
 

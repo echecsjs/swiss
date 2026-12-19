@@ -1,21 +1,21 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /**
- * MatchingComputer — thin facade over Graph for persistent maximum-weight
- * matching.
- *
- * Mirrors the public API of bbpPairings `Computer` (computer.cpp, 168 lines).
- * The Graph class implements the core Galil-Micali-Gabow algorithm; this class
- * handles:
- *
- * - Edge-weight doubling (user provides weight W; stored internally as 2W).
- * - `prepareVertexForWeightAdjustments` on edge-weight updates (dissolves
- *   stale blossoms, resets dual variables).
- * - Calling `putVerticesInMatchingOrder` after `computeMatching` so that
- *   `getMatching` can read matched pairs consecutively.
- * - Extracting the matching result from RootBlossom vertex lists.
- *
- * @internal Not part of the public API.
- */
+MatchingComputer — thin facade over Graph for persistent maximum-weight
+matching.
+
+Mirrors the public API of bbpPairings `Computer` (computer.cpp, 168 lines).
+The Graph class implements the core Galil-Micali-Gabow algorithm; this class
+handles:
+
+- Edge-weight doubling (user provides weight W; stored internally as 2W).
+- `prepareVertexForWeightAdjustments` on edge-weight updates (dissolves
+  stale blossoms, resets dual variables).
+- Calling `putVerticesInMatchingOrder` after `computeMatching` so that
+  `getMatching` can read matched pairs consecutively.
+- Extracting the matching result from RootBlossom vertex lists.
+
+@internal Not part of the public API.
+*/
 
 import { Graph } from './matching/graph.js';
 
@@ -44,13 +44,13 @@ class MatchingComputer {
   }
 
   /**
-   * Returns the matching as an array of length `size` where `result[i] = j`
-   * means vertex `i` is matched to vertex `j`.
-   *
-   * Unmatched (exposed) vertices report `result[i] = i` (matched to self).
-   *
-   * Must be called after `computeMatching`.
-   */
+  Returns the matching as an array of length `size` where `result[i] = j`
+  means vertex `i` is matched to vertex `j`.
+  
+  Unmatched (exposed) vertices report `result[i] = i` (matched to self).
+  
+  Must be called after `computeMatching`.
+  */
   getMatching(): number[] {
     const result = Array.from<unknown, number>({ length: this.size }, () => -1);
 

@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /**
- * Graph class — persistent matching computer.
- *
- * Implements the Galil-Micali-Gabow O(n³) maximum-weight matching algorithm.
- * Ported from bbpPairings `graph.cpp` (854 lines), `graphimpl.h` (64 lines),
- * and `computer.cpp` (168 lines, the addVertex / setEdgeWeight parts).
- *
- * @internal Not part of the public API.
- */
+Graph class — persistent matching computer.
+
+Implements the Galil-Micali-Gabow O(n³) maximum-weight matching algorithm.
+Ported from bbpPairings `graph.cpp` (854 lines), `graphimpl.h` (64 lines),
+and `computer.cpp` (168 lines, the addVertex / setEdgeWeight parts).
+
+@internal Not part of the public API.
+*/
 
 import {
   ParentBlossom,
@@ -29,9 +29,9 @@ import type { Blossom, GraphLike } from './blossom.js';
 // ---------------------------------------------------------------------------
 
 /**
- * Compute resistance into pre-allocated DynamicUint (zero allocation).
- * resistance(u, v) = u.dual + v.dual - w(u, v)
- */
+Compute resistance into pre-allocated DynamicUint (zero allocation).
+resistance(u, v) = u.dual + v.dual - w(u, v)
+*/
 function resistanceInto(out: DynamicUint, u: Vertex, v: Vertex): void {
   out.copyFrom(u.dualVariable);
   out.add(v.dualVariable);
@@ -69,15 +69,15 @@ class Graph implements GraphLike {
   // Public readonly fields (alphabetical)
 
   /**
-   * Strictly greater than 4 × the max user-visible edge weight.
-   * Implements GraphLike.aboveMaxEdgeWeight.
-   */
+  Strictly greater than 4 × the max user-visible edge weight.
+  Implements GraphLike.aboveMaxEdgeWeight.
+  */
   readonly aboveMaxEdgeWeight: DynamicUint;
 
   /**
-   * Dual variable per vertex (aliased by vertex.dualVariable).
-   * Implements GraphLike.vertexDualVariables.
-   */
+  Dual variable per vertex (aliased by vertex.dualVariable).
+  Implements GraphLike.vertexDualVariables.
+  */
   readonly vertexDualVariables: DynamicUint[] = [];
 
   /**
@@ -88,9 +88,9 @@ class Graph implements GraphLike {
   // Public mutable fields (alphabetical)
 
   /**
-   * All active ParentBlossoms. Pool with same semantics as rootBlossomPool.
-   * Implements GraphLike.parentBlossomPool.
-   */
+  All active ParentBlossoms. Pool with same semantics as rootBlossomPool.
+  Implements GraphLike.parentBlossomPool.
+  */
   parentBlossomPool: IterablePool<ParentBlossom>;
 
   /**
@@ -99,10 +99,10 @@ class Graph implements GraphLike {
   private readonly resistanceStorage: DynamicUint;
 
   /**
-   * All active RootBlossoms. Pool with LIFO free-slot recycling and
-   * doubly-linked iteration — matches C++ IterablePool semantics.
-   * Implements GraphLike.rootBlossomPool.
-   */
+  All active RootBlossoms. Pool with LIFO free-slot recycling and
+  doubly-linked iteration — matches C++ IterablePool semantics.
+  Implements GraphLike.rootBlossomPool.
+  */
   rootBlossomPool: IterablePool<RootBlossom>;
 
   constructor(capacity: number, maxEdgeWeight: DynamicUint) {
@@ -325,7 +325,6 @@ class Graph implements GraphLike {
             vertex.rootBlossom!.label === Label.ZERO) &&
           vertex.minOuterEdgeResistance.lt(minInnerOuterEdgeResistance)
         )) {
-          // eslint-disable-next-line unicorn/no-break-in-nested-loop
           continue;
         }
 
@@ -562,7 +561,6 @@ class Graph implements GraphLike {
             v = v.nextVertex
           ) {
             if (!v.dualVariable.lt(minOuterDualVariable)) {
-              // eslint-disable-next-line unicorn/no-break-in-nested-loop
               continue;
             }
 
@@ -578,7 +576,6 @@ class Graph implements GraphLike {
               rb.label === Label.OUTER &&
               rb.minOuterEdgeResistance.lt(minOuterOuterEdgeResistance)
             )) {
-              // eslint-disable-next-line unicorn/no-break-in-nested-loop
               continue;
             }
 
@@ -638,7 +635,6 @@ class Graph implements GraphLike {
           v = v.nextVertex
         ) {
           if (!v.dualVariable.lt(minOuterDualVariable)) {
-            // eslint-disable-next-line unicorn/no-break-in-nested-loop
             continue;
           }
 
@@ -799,7 +795,6 @@ class Graph implements GraphLike {
               v = v.nextVertex
             ) {
               if (!v.dualVariable.lt(minOuterDualVariable)) {
-                // eslint-disable-next-line unicorn/no-break-in-nested-loop
                 continue;
               }
 
@@ -853,8 +848,8 @@ class Graph implements GraphLike {
   // ---------------------------------------------------------------------------
 
   /**
-   * For each non-OUTER blossom vertex, find cheapest edge to any OUTER vertex.
-   */
+  For each non-OUTER blossom vertex, find cheapest edge to any OUTER vertex.
+  */
   private initializeInnerOuterEdges(): void {
     // Pre-collect outer vertices into flat array (C++ graph.cpp:240-248).
     // Avoids re-scanning rootBlossoms × vertex lists for every inner vertex.
@@ -884,9 +879,9 @@ class Graph implements GraphLike {
   }
 
   /**
-   * For each pair of OUTER blossoms, find cheapest edge between them.
-   * Updates minOuterEdges and minOuterEdgeResistance for each OUTER blossom.
-   */
+  For each pair of OUTER blossoms, find cheapest edge between them.
+  Updates minOuterEdges and minOuterEdgeResistance for each OUTER blossom.
+  */
   private initializeOuterOuterEdges(): void {
     for (const rb of this.rootBlossomPool) {
       if (rb.label !== Label.OUTER) continue;
@@ -917,11 +912,11 @@ class Graph implements GraphLike {
   }
 
   /**
-   * For a newly OUTER blossom, update inner-outer edges for all non-OUTER
-   * blossoms: vertices in those blossoms may now have cheaper edges to this
-   * new OUTER blossom.
-   * (C++ updateInnerOuterEdges(rootBlossom))
-   */
+  For a newly OUTER blossom, update inner-outer edges for all non-OUTER
+  blossoms: vertices in those blossoms may now have cheaper edges to this
+  new OUTER blossom.
+  (C++ updateInnerOuterEdges(rootBlossom))
+  */
   private updateInnerOuterEdges(newOuterRb: RootBlossom): void {
     const rs = this.resistanceStorage;
     for (const innerVertex of this.vertices) {
@@ -947,11 +942,11 @@ class Graph implements GraphLike {
   }
 
   /**
-   * Update rb1's minOuterEdges tracking with edges to rb2.
-   * For each vertex pair (v1 in rb1, v2 in rb2), if the edge is tighter than
-   * the current best for rb1, update rb1.minOuterEdges[v2.vertexIndex] and
-   * rb1.minOuterEdgeResistance.
-   */
+  Update rb1's minOuterEdges tracking with edges to rb2.
+  For each vertex pair (v1 in rb1, v2 in rb2), if the edge is tighter than
+  the current best for rb1, update rb1.minOuterEdges[v2.vertexIndex] and
+  rb1.minOuterEdgeResistance.
+  */
   private updateOuterOuterEdges(
     rb0: RootBlossom,
     rb1: RootBlossom,
@@ -989,9 +984,9 @@ class Graph implements GraphLike {
   }
 
   /**
-   * Scan all INNER root blossoms with compound children (ParentBlossom) and
-   * call the two callbacks when a new minimum is found.
-   */
+  Scan all INNER root blossoms with compound children (ParentBlossom) and
+  call the two callbacks when a new minimum is found.
+  */
   private initializeMinInnerDualVariable(
     setBlossom: (pb: ParentBlossom) => void,
     setValue: (v: DynamicUint) => void,
@@ -1018,13 +1013,13 @@ class Graph implements GraphLike {
   // ---------------------------------------------------------------------------
 
   /**
-   * Form a new blossom from the given path of vertices.
-   * The path describes an odd cycle in the alternating tree.
-   * Creates a ParentBlossom that wraps all the existing child blossoms,
-   * and a RootBlossom pointing to it.
-   *
-   * Ported from bbpPairings `rootblossom.cpp` path-iterator constructor.
-   */
+  Form a new blossom from the given path of vertices.
+  The path describes an odd cycle in the alternating tree.
+  Creates a ParentBlossom that wraps all the existing child blossoms,
+  and a RootBlossom pointing to it.
+  
+  Ported from bbpPairings `rootblossom.cpp` path-iterator constructor.
+  */
   private formBlossomFromPath(path: Vertex[]): void {
     if (path.length < 2) return;
 

@@ -1,21 +1,21 @@
 /**
- * FIDE Dubov System pairing (C.04.4.1) — weighted blossom matching.
- *
- * Uses maximum-weight matching (Edmonds' blossom algorithm) so that all
- * score groups are handled correctly in a single global pass.
- *
- * Algorithm outline
- * -----------------
- * 1. Build PlayerState for every player.
- * 2. Sort players by Dubov ranking: score DESC, ARO DESC, TPN ASC.
- * 3. Determine the bye assignee when player count is odd.
- * 4. Single global blossom pass:
- *      a. Build edges for all remaining players with full quality weights
- *         (C5–C10). C1 rematches produce zero-weight edges and are skipped.
- *      b. Run blossom with maxcardinality=true to find the optimal matching.
- * 5. Allocate colours for every pair via FIDE Article 5.
- * 6. Assign bye (odd player count) via `assignBye`.
- */
+FIDE Dubov System pairing (C.04.4.1) — weighted blossom matching.
+
+Uses maximum-weight matching (Edmonds' blossom algorithm) so that all
+score groups are handled correctly in a single global pass.
+
+Algorithm outline
+-----------------
+1. Build PlayerState for every player.
+2. Sort players by Dubov ranking: score DESC, ARO DESC, TPN ASC.
+3. Determine the bye assignee when player count is odd.
+4. Single global blossom pass:
+     a. Build edges for all remaining players with full quality weights
+        (C5–C10). C1 rematches produce zero-weight edges and are skipped.
+     b. Run blossom with maxcardinality=true to find the optimal matching.
+5. Allocate colours for every pair via FIDE Article 5.
+6. Assign bye (odd player count) via `assignBye`.
+*/
 
 import { buildBlossomEdges, runBlossom } from './pairing-helpers.js';
 import {
@@ -41,9 +41,9 @@ import type { BracketContext, Criterion } from './weights.js';
 // ---------------------------------------------------------------------------
 
 /**
- * Computes Average Rating of Opponents for a player.
- * Returns 0 if no rated games have been played.
- */
+Computes Average Rating of Opponents for a player.
+Returns 0 if no rated games have been played.
+*/
 function computeARO(state: PlayerState, players: Player[]): number {
   if (state.opponents.size === 0) return 0;
   const ratingById = new Map<string, number>();
@@ -89,9 +89,9 @@ function dubovByeTiebreak(a: PlayerState, b: PlayerState): number {
 // ---------------------------------------------------------------------------
 
 /**
- * Extended BracketContext for Dubov: includes ranking position map for
- * adjacent-pair criterion encoding.
- */
+Extended BracketContext for Dubov: includes ranking position map for
+adjacent-pair criterion encoding.
+*/
 interface DubovContext extends BracketContext {
   /**
   Map from player id → rank index (0-based) in Dubov sorted order

@@ -1,12 +1,12 @@
 /**
- * @internal
- * Shared helpers for single-pass blossom-based pairing systems
- * (Dubov, Burstein, Lim).
- *
- * Provides `buildBlossomEdges` and `runBlossom` — the two steps that are
- * identical across all single-pass systems except for the criteria array,
- * context, and system tag used in trace events.
- */
+@internal
+Shared helpers for single-pass blossom-based pairing systems
+(Dubov, Burstein, Lim).
+
+Provides `buildBlossomEdges` and `runBlossom` — the two steps that are
+identical across all single-pass systems except for the criteria array,
+context, and system tag used in trace events.
+*/
 import { maxWeightMatching } from './blossom.js';
 import { buildEdgeWeight } from './weights.js';
 
@@ -16,11 +16,11 @@ import type { BracketContext, Criterion } from './weights.js';
 import type { TraceCallback } from '@echecs/tournament';
 
 /**
- * Build a complete graph for a set of players.
- * Returns [indexA, indexB, weight] tuples for maxWeightMatching.
- * Edges with zero weight (C1 rematches) are omitted so that
- * maxcardinality mode never forces a rematch.
- */
+Build a complete graph for a set of players.
+Returns [indexA, indexB, weight] tuples for maxWeightMatching.
+Edges with zero weight (C1 rematches) are omitted so that
+maxcardinality mode never forces a rematch.
+*/
 function buildBlossomEdges(
   players: PlayerState[],
   criteria: Criterion[],
@@ -42,8 +42,8 @@ function buildBlossomEdges(
 }
 
 /**
- * Run blossom on edges and return a Map<id, id> of matched pairs.
- */
+Run blossom on edges and return a Map<id, id> of matched pairs.
+*/
 function runBlossom(
   players: PlayerState[],
   edges: [number, number, DynamicUint][],

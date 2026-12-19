@@ -1,7 +1,7 @@
 /**
- * Integration tests for the trace system across blossom and all pairing
- * systems.
- */
+Integration tests for the trace system across blossom and all pairing
+systems.
+*/
 import { parse } from '@echecs/trf';
 import { describe, expect, it } from 'vitest';
 

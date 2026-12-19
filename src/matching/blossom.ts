@@ -5,11 +5,11 @@ import type { Label } from './types.js';
 import type { Vertex } from './vertex.js';
 
 /**
- * Minimal graph interface required by RootBlossom methods.
- * The full Graph class is implemented in Task 3.
- *
- * @internal
- */
+Minimal graph interface required by RootBlossom methods.
+The full Graph class is implemented in Task 3.
+
+@internal
+*/
 interface GraphLike {
   readonly aboveMaxEdgeWeight: DynamicUint;
   parentBlossomPool: IterablePool<ParentBlossom>;
@@ -22,12 +22,12 @@ interface GraphLike {
 // ---------------------------------------------------------------------------
 
 /**
- * A compound blossom — an odd cycle contracted into a pseudo-vertex.
- *
- * Ported from bbpPairings `parentblossomsig.h` + `parentblossomimpl.h`.
- *
- * @internal Not part of the public API.
- */
+A compound blossom — an odd cycle contracted into a pseudo-vertex.
+
+Ported from bbpPairings `parentblossomsig.h` + `parentblossomimpl.h`.
+
+@internal Not part of the public API.
+*/
 class ParentBlossom {
   /**
   Discriminator — always `false` for ParentBlossom.
@@ -65,15 +65,15 @@ class ParentBlossom {
   previousBlossom: Blossom | undefined;
 
   /**
-   * The RootBlossom at the top of the blossom tree containing this blossom.
-   * Set when the blossom is placed under a RootBlossom.
-   */
+  The RootBlossom at the top of the blossom tree containing this blossom.
+  Set when the blossom is placed under a RootBlossom.
+  */
   rootBlossom: RootBlossom;
 
   /**
-   * One child blossom — used as the iteration start by putVerticesInMatchingOrder.
-   * Points to the child blossom through which the base vertex path enters.
-   */
+  One child blossom — used as the iteration start by putVerticesInMatchingOrder.
+  Points to the child blossom through which the base vertex path enters.
+  */
   subblossom: Blossom;
 
   /**
@@ -121,17 +121,17 @@ class ParentBlossom {
   // ---------------------------------------------------------------------------
 
   /**
-   * Initialize sibling links, parent links, and child links from a path.
-   *
-   * The path alternates vertex pairs: path[0], path[1], path[2], path[3], …
-   * At each even index i, path[i] is the vertex inside the current child that
-   * links to the next sibling; path[i+1] is the vertex inside the next child
-   * that links back to the current sibling.
-   *
-   * After the call `this.subblossom` points to the last child in the chain.
-   *
-   * Ported from bbpPairings `parentblossom.cpp:17-40`.
-   */
+  Initialize sibling links, parent links, and child links from a path.
+  
+  The path alternates vertex pairs: path[0], path[1], path[2], path[3], …
+  At each even index i, path[i] is the vertex inside the current child that
+  links to the next sibling; path[i+1] is the vertex inside the next child
+  that links back to the current sibling.
+  
+  After the call `this.subblossom` points to the last child in the chain.
+  
+  Ported from bbpPairings `parentblossom.cpp:17-40`.
+  */
   connectChildren(path: Vertex[]): void {
     let previousChild: Blossom = getAncestorOfVertex(path[0]!);
     for (let index = 0; index < path.length; index += 2) {
@@ -152,14 +152,14 @@ class ParentBlossom {
 // ---------------------------------------------------------------------------
 
 /**
- * Discriminated union of the two blossom node types.
- *
- * - `Vertex` (`isVertex === true`): a leaf node in the blossom tree.
- * - `ParentBlossom` (`isVertex === false`): an odd cycle contracted into a
- *   pseudo-vertex.
- *
- * @internal Not part of the public API.
- */
+Discriminated union of the two blossom node types.
+
+- `Vertex` (`isVertex === true`): a leaf node in the blossom tree.
+- `ParentBlossom` (`isVertex === false`): an odd cycle contracted into a
+  pseudo-vertex.
+
+@internal Not part of the public API.
+*/
 type Blossom = ParentBlossom | Vertex;
 
 // ---------------------------------------------------------------------------
@@ -167,9 +167,9 @@ type Blossom = ParentBlossom | Vertex;
 // ---------------------------------------------------------------------------
 
 /**
- * Walk upward from `vertex` until the parent of the current blossom equals
- * `ancestor`, returning that child-of-`ancestor` blossom.
- */
+Walk upward from `vertex` until the parent of the current blossom equals
+`ancestor`, returning that child-of-`ancestor` blossom.
+*/
 function getAncestorOfVertex(
   vertex: Vertex,
   ancestor?: ParentBlossom,
@@ -182,9 +182,9 @@ function getAncestorOfVertex(
 }
 
 /**
- * Walk upward from `vertex` to `ancestor`, setting `subblossom` and
- * `iterationStartsWithSubblossom` on each intermediate ParentBlossom.
- */
+Walk upward from `vertex` to `ancestor`, setting `subblossom` and
+`iterationStartsWithSubblossom` on each intermediate ParentBlossom.
+*/
 function setPointersFromAncestor(
   vertex: Vertex,
   ancestor: Blossom,
@@ -204,16 +204,16 @@ function setPointersFromAncestor(
 // ---------------------------------------------------------------------------
 
 /**
- * Top-level wrapper for a blossom tree.
- *
- * One RootBlossom exists per connected component of the matching. It is NOT
- * in the Blossom hierarchy (not a Vertex or ParentBlossom) — it wraps the
- * root child blossom and carries augmentation metadata.
- *
- * Ported from bbpPairings `rootblossomsig.h` + `rootblossom.cpp`.
- *
- * @internal Not part of the public API.
- */
+Top-level wrapper for a blossom tree.
+
+One RootBlossom exists per connected component of the matching. It is NOT
+in the Blossom hierarchy (not a Vertex or ParentBlossom) — it wraps the
+root child blossom and carries augmentation metadata.
+
+Ported from bbpPairings `rootblossomsig.h` + `rootblossom.cpp`.
+
+@internal Not part of the public API.
+*/
 class RootBlossom {
   /**
   Representative vertex for this blossom (the "base").
@@ -241,14 +241,14 @@ class RootBlossom {
   labelingVertex: Vertex | undefined;
 
   /**
-   * Minimum resistance outer edge indexed by the other RootBlossom's base
-   * vertex index.
-   */
+  Minimum resistance outer edge indexed by the other RootBlossom's base
+  vertex index.
+  */
   minOuterEdgeResistance: DynamicUint;
 
   /**
-   * Minimum resistance outer edge per other RootBlossom's base vertex index.
-   */
+  Minimum resistance outer edge per other RootBlossom's base vertex index.
+  */
   minOuterEdges: (Vertex | undefined)[];
 
   /**
@@ -291,15 +291,15 @@ class RootBlossom {
   // ---------------------------------------------------------------------------
 
   /**
-   * Prepares `vertex` for weight adjustments by:
-   * 1. Disconnecting the current match.
-   * 2. Setting `baseVertex` to `vertex`.
-   * 3. Dissolving all enclosing ParentBlossoms above `vertex` into independent
-   *    RootBlossoms (freeAncestorOfBase).
-   * 4. Resetting `vertex.dualVariable` to `aboveMaxEdgeWeight >> 1`.
-   *
-   * Ported from bbpPairings `rootblossomimpl.h:137-153`.
-   */
+  Prepares `vertex` for weight adjustments by:
+  1. Disconnecting the current match.
+  2. Setting `baseVertex` to `vertex`.
+  3. Dissolving all enclosing ParentBlossoms above `vertex` into independent
+     RootBlossoms (freeAncestorOfBase).
+  4. Resetting `vertex.dualVariable` to `aboveMaxEdgeWeight >> 1`.
+  
+  Ported from bbpPairings `rootblossomimpl.h:137-153`.
+  */
   prepareVertexForWeightAdjustments(vertex: Vertex, graph: GraphLike): void {
     if (this.baseVertexMatch) {
       this.baseVertexMatch.rootBlossom!.baseVertexMatch = undefined;
@@ -317,11 +317,11 @@ class RootBlossom {
   // ---------------------------------------------------------------------------
 
   /**
-   * Reorders the vertex linked list within this RootBlossom so that
-   * `getMatching` can read matched pairs consecutively.
-   *
-   * Ported from bbpPairings `rootblossom.cpp:22-80`.
-   */
+  Reorders the vertex linked list within this RootBlossom so that
+  `getMatching` can read matched pairs consecutively.
+  
+  Ported from bbpPairings `rootblossom.cpp:22-80`.
+  */
   putVerticesInMatchingOrder(): void {
     let currentBlossom: Blossom = this.rootChild;
     let currentVertex: Vertex = this.baseVertex;
@@ -377,12 +377,12 @@ class RootBlossom {
   // ---------------------------------------------------------------------------
 
   /**
-   * Dissolves all compound blossoms enclosing `ancestor` up to the root,
-   * creating independent RootBlossoms for each sibling and propagating dual
-   * variables down.
-   *
-   * Ported from bbpPairings `rootblossom.cpp:184-274`.
-   */
+  Dissolves all compound blossoms enclosing `ancestor` up to the root,
+  creating independent RootBlossoms for each sibling and propagating dual
+  variables down.
+  
+  Ported from bbpPairings `rootblossom.cpp:184-274`.
+  */
   private freeAncestorOfBase(ancestor: Blossom, graph: GraphLike): void {
     if (ancestor === this.rootChild) {
       return;
@@ -489,16 +489,16 @@ class RootBlossom {
   // ---------------------------------------------------------------------------
 
   /**
-   * Update the rootBlossom pointer on all descendant vertices and
-   * ParentBlossoms to point to `target` (or `this` if omitted).
-   *
-   * The C++ version always takes a target parameter. Existing callers that
-   * pass no argument get the old behavior (defaults to `this`).
-   *
-   * Ported from bbpPairings `rootblossomimpl.h:174-193`.
-   */
-  updateRootBlossomInDescendants(target?: RootBlossom): void {
-    const rb = target ?? this;
+  Update the rootBlossom pointer on all descendant vertices and
+  ParentBlossoms to point to `target` (or `this` if omitted).
+  
+  The C++ version always takes a target parameter. Existing callers that
+  pass no argument get the old behavior (defaults to `this`).
+  
+  Ported from bbpPairings `rootblossomimpl.h:174-193`.
+  */
+  updateRootBlossomInDescendants(target: RootBlossom = this): void {
+    const rb = target;
     for (
       let v: Vertex | undefined = this.rootChild.vertexListHead;
       v;

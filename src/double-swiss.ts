@@ -14,14 +14,14 @@ import type {
 import type { PlayerState } from './utilities.js';
 
 /**
- * Allocates colors for a Double-Swiss pairing per FIDE C.04.5 Article 4.
- *
- * Determines the Higher-Ranked Player (HRP):
- *   - HRP = player with higher score.
- *   - If scores equal, HRP = player with smaller TPN (smaller index in `players`).
- *
- * Then applies rules 4.3.1 through 4.3.5 in descending priority.
- */
+Allocates colors for a Double-Swiss pairing per FIDE C.04.5 Article 4.
+
+Determines the Higher-Ranked Player (HRP):
+  - HRP = player with higher score.
+  - If scores equal, HRP = player with smaller TPN (smaller index in `players`).
+
+Then applies rules 4.3.1 through 4.3.5 in descending priority.
+*/
 function makeAllocateDoubleColors(
   rounds: CompletedRound[],
 ): (a: PlayerState, b: PlayerState) => { black: string; white: string } {
@@ -93,10 +93,10 @@ function makeAllocateDoubleColors(
 }
 
 /**
- * Double-Swiss pairing (FIDE C.04.5).
- * Each round is a two-game match between the same opponents.
- * PAB (bye) awards 1.5 points.
- */
+Double-Swiss pairing (FIDE C.04.5).
+Each round is a two-game match between the same opponents.
+PAB (bye) awards 1.5 points.
+*/
 function pair(
   players: Player[],
   rounds: CompletedRound[],

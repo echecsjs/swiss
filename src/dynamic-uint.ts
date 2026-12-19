@@ -1,14 +1,14 @@
 /**
- * Mutable arbitrary-precision unsigned integer backed by Uint32Array.
- *
- * Words are stored in little-endian order: word 0 is the least significant.
- * Each word is a 32-bit unsigned integer, matching JS bitwise operator width.
- *
- * Note: `add` and `subtract` do NOT grow capacity — callers must pre-size
- * via `shiftGrow` if overflow is possible.
- *
- * @internal Not part of the public API.
- */
+Mutable arbitrary-precision unsigned integer backed by Uint32Array.
+
+Words are stored in little-endian order: word 0 is the least significant.
+Each word is a 32-bit unsigned integer, matching JS bitwise operator width.
+
+Note: `add` and `subtract` do NOT grow capacity — callers must pre-size
+via `shiftGrow` if overflow is possible.
+
+@internal Not part of the public API.
+*/
 class DynamicUint {
   #data: Uint32Array;
 
@@ -21,11 +21,11 @@ class DynamicUint {
   }
 
   /**
-   * Adds `value` to this in place.
-   *
-   * When `value` is a `number` it must fit in 32 bits (0 – 0xFFFF_FFFF).
-   * Values larger than 0xFFFF_FFFF are silently truncated by `>>> 0`.
-   */
+  Adds `value` to this in place.
+  
+  When `value` is a `number` it must fit in 32 bits (0 – 0xFFFF_FFFF).
+  Values larger than 0xFFFF_FFFF are silently truncated by `>>> 0`.
+  */
   add(value: number | DynamicUint): this {
     if (typeof value === 'number') {
       let carry = value >>> 0;
@@ -204,11 +204,11 @@ class DynamicUint {
   }
 
   /**
-   * Subtracts `value` from this in place.
-   *
-   * When `value` is a `number` it must fit in 32 bits (0 – 0xFFFF_FFFF).
-   * Values larger than 0xFFFF_FFFF are silently truncated by `>>> 0`.
-   */
+  Subtracts `value` from this in place.
+  
+  When `value` is a `number` it must fit in 32 bits (0 – 0xFFFF_FFFF).
+  Values larger than 0xFFFF_FFFF are silently truncated by `>>> 0`.
+  */
   subtract(value: number | DynamicUint): this {
     if (typeof value === 'number') {
       let borrow = value >>> 0;
