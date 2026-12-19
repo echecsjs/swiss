@@ -1,25 +1,25 @@
 /**
- * FIDE Burstein System pairing (C.04.4.2) — weighted blossom matching.
- *
- * Uses maximum-weight matching (Edmonds' blossom algorithm) so that all
- * score groups are handled correctly in a single global pass.
- *
- * Algorithm outline
- * -----------------
- * 1. Normalise game records (convert legacy bye sentinel black===white → black='').
- * 2. Build PlayerState for every player.
- * 3. Compute Buchholz and Sonneborn-Berger tiebreaks for ranking.
- * 4. Sort players by Burstein ranking:
- *      score DESC, Buchholz DESC, Sonneborn-Berger DESC, TPN ASC.
- *    (In round 1, all tiebreaks are zero so order collapses to TPN ASC.)
- * 5. Determine the bye assignee when player count is odd.
- * 6. Single global blossom pass:
- *      a. Build edges for all remaining players with full quality weights
- *         (C5–C8). C1 rematches produce zero-weight edges and are skipped.
- *      b. Run blossom with maxcardinality=true to find the optimal matching.
- * 7. Allocate colours for every pair via FIDE Article 5.
- * 8. Assign bye (odd player count) via `assignBye`.
- */
+FIDE Burstein System pairing (C.04.4.2) — weighted blossom matching.
+
+Uses maximum-weight matching (Edmonds' blossom algorithm) so that all
+score groups are handled correctly in a single global pass.
+
+Algorithm outline
+-----------------
+1. Normalise game records (convert legacy bye sentinel black===white → black='').
+2. Build PlayerState for every player.
+3. Compute Buchholz and Sonneborn-Berger tiebreaks for ranking.
+4. Sort players by Burstein ranking:
+     score DESC, Buchholz DESC, Sonneborn-Berger DESC, TPN ASC.
+   (In round 1, all tiebreaks are zero so order collapses to TPN ASC.)
+5. Determine the bye assignee when player count is odd.
+6. Single global blossom pass:
+     a. Build edges for all remaining players with full quality weights
+        (C5–C8). C1 rematches produce zero-weight edges and are skipped.
+     b. Run blossom with maxcardinality=true to find the optimal matching.
+7. Allocate colours for every pair via FIDE Article 5.
+8. Assign bye (odd player count) via `assignBye`.
+*/
 
 import { buildBlossomEdges, runBlossom } from './pairing-helpers.js';
 import {
@@ -46,13 +46,13 @@ import type { BracketContext, Criterion } from './weights.js';
 // ---------------------------------------------------------------------------
 
 /**
- * Computes Buchholz score for a player: sum of current scores of all
- * opponents. For unplayed rounds (virtual opponent = self), uses the
- * player's own score contribution as per Article 1.7.2.
- *
- * For our purposes (pairing, not standings) we use the simple version:
- * sum of opponent scores for games actually played.
- */
+Computes Buchholz score for a player: sum of current scores of all
+opponents. For unplayed rounds (virtual opponent = self), uses the
+player's own score contribution as per Article 1.7.2.
+
+For our purposes (pairing, not standings) we use the simple version:
+sum of opponent scores for games actually played.
+*/
 function computeBuchholz(
   state: PlayerState,
   stateById: Map<string, PlayerState>,
@@ -66,8 +66,8 @@ function computeBuchholz(
 }
 
 /**
- * Returns the numeric score (0, 0.5, or 1) earned by `player` in a game.
- */
+Returns the numeric score (0, 0.5, or 1) earned by `player` in a game.
+*/
 function gameScore(player: string, game: Game): number {
   if (game.result === 'draw') return 0.5;
   if (game.result === 'none') return 0;
@@ -78,11 +78,11 @@ function gameScore(player: string, game: Game): number {
 }
 
 /**
- * Computes Sonneborn-Berger index for a player: sum of (result * opponent score).
- * Win against opponent → add opponent's score.
- * Draw against opponent → add 0.5 * opponent's score.
- * Loss against opponent → add 0.
- */
+Computes Sonneborn-Berger index for a player: sum of (result * opponent score).
+Win against opponent → add opponent's score.
+Draw against opponent → add 0.5 * opponent's score.
+Loss against opponent → add 0.
+*/
 function computeSonnebornBerger(
   state: PlayerState,
   rounds: CompletedRound[],
@@ -122,10 +122,10 @@ const BURSTEIN_COLOR_RULES = [ROUND_1_COLOR_RULE, ...FIDE_COLOR_RULES];
 // ---------------------------------------------------------------------------
 
 /**
- * Rank comparator for allocateColor.
- * Returns negative if `a` ranks higher (lower = better rank).
- * Burstein ranking: Buchholz DESC, SB DESC, TPN ASC.
- */
+Rank comparator for allocateColor.
+Returns negative if `a` ranks higher (lower = better rank).
+Burstein ranking: Buchholz DESC, SB DESC, TPN ASC.
+*/
 function bursteinRankCompare(
   a: PlayerState,
   b: PlayerState,
@@ -148,9 +148,9 @@ function bursteinRankCompare(
 // ---------------------------------------------------------------------------
 
 /**
- * Extended BracketContext for Burstein: includes rank index map for
- * fold-over pairing criterion encoding.
- */
+Extended BracketContext for Burstein: includes rank index map for
+fold-over pairing criterion encoding.
+*/
 interface BursteinContext extends BracketContext {
   /**
   Map from player id → rank index (0-based) in Burstein sorted order

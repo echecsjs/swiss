@@ -1,27 +1,27 @@
 /**
- * FIDE Lim System pairing (C.04.4.3) — weighted blossom matching.
- *
- * Uses maximum-weight matching (Edmonds' blossom algorithm) so that all
- * score groups are handled correctly in a single global pass.
- *
- * The Lim system shares the same ranking (score desc, TPN asc) and round-1
- * top-half-vs-bottom-half pairing as the Dutch system. The key Lim feature
- * is bi-directional score-group traversal (highest → lowest → median), but
- * since we run a single global blossom pass the weight encoding handles
- * score-group membership automatically.
- *
- * Algorithm outline
- * -----------------
- * 1. Normalise bye sentinels (black === white → black === '').
- * 2. Build PlayerState for every player.
- * 3. Sort by score DESC, TPN ASC.
- * 4. Determine the bye assignee when player count is odd.
- * 5. Single global blossom pass:
- *      a. Build edges for all remaining players with full quality weights.
- *         C1 rematches produce zero-weight edges and are skipped.
- *      b. Run blossom with maxcardinality=true to find the optimal matching.
- * 6. Allocate colours for every pair via FIDE Article 5.
- */
+FIDE Lim System pairing (C.04.4.3) — weighted blossom matching.
+
+Uses maximum-weight matching (Edmonds' blossom algorithm) so that all
+score groups are handled correctly in a single global pass.
+
+The Lim system shares the same ranking (score desc, TPN asc) and round-1
+top-half-vs-bottom-half pairing as the Dutch system. The key Lim feature
+is bi-directional score-group traversal (highest → lowest → median), but
+since we run a single global blossom pass the weight encoding handles
+score-group membership automatically.
+
+Algorithm outline
+-----------------
+1. Normalise bye sentinels (black === white → black === '').
+2. Build PlayerState for every player.
+3. Sort by score DESC, TPN ASC.
+4. Determine the bye assignee when player count is odd.
+5. Single global blossom pass:
+     a. Build edges for all remaining players with full quality weights.
+        C1 rematches produce zero-weight edges and are skipped.
+     b. Run blossom with maxcardinality=true to find the optimal matching.
+6. Allocate colours for every pair via FIDE Article 5.
+*/
 
 import { buildBlossomEdges, runBlossom } from './pairing-helpers.js';
 import {
@@ -58,8 +58,8 @@ function limByeTiebreak(a: PlayerState, b: PlayerState): number {
 // ---------------------------------------------------------------------------
 
 /**
- * Extended BracketContext for Lim.
- */
+Extended BracketContext for Lim.
+*/
 interface LimContext extends BracketContext {
   currentBracketIds: Set<string>;
   nextBracketIds: Set<string>;
@@ -67,8 +67,8 @@ interface LimContext extends BracketContext {
 }
 
 /**
- * Compute score-group parameters needed by the criteria.
- */
+Compute score-group parameters needed by the criteria.
+*/
 function computeScoreGroupParameters(states: PlayerState[]): {
   scoreGroupShifts: Map<number, number>;
   scoreGroupSizeBits: number;
@@ -107,9 +107,9 @@ function computeScoreGroupParameters(states: PlayerState[]): {
 // ---------------------------------------------------------------------------
 
 /**
- * Returns a map from player id → 0-based position within their score group
- * (sorted by TPN ascending).
- */
+Returns a map from player id → 0-based position within their score group
+(sorted by TPN ascending).
+*/
 function buildGroupPositions(states: PlayerState[]): Map<string, number> {
   const groups = scoreGroups(states);
   const positions = new Map<string, number>();
@@ -122,8 +122,8 @@ function buildGroupPositions(states: PlayerState[]): Map<string, number> {
 }
 
 /**
- * Returns a map from score → group size.
- */
+Returns a map from score → group size.
+*/
 function buildGroupSizes(states: PlayerState[]): Map<number, number> {
   const groups = scoreGroups(states);
   const sizes = new Map<number, number>();

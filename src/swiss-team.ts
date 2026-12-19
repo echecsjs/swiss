@@ -18,14 +18,14 @@ import type {
 import type { PlayerState } from './utilities.js';
 
 /**
- * Allocates colors for a Swiss Team pairing per FIDE C.04.6 Article 4.
- *
- * Determines the "first-team":
- *   - Higher score wins.
- *   - Tie broken by smaller TPN (smaller original array index).
- *
- * Then applies rules 4.3.1 through 4.3.9 in descending priority.
- */
+Allocates colors for a Swiss Team pairing per FIDE C.04.6 Article 4.
+
+Determines the "first-team":
+  - Higher score wins.
+  - Tie broken by smaller TPN (smaller original array index).
+
+Then applies rules 4.3.1 through 4.3.9 in descending priority.
+*/
 function makeAllocateTeamColors(
   rounds: CompletedRound[],
 ): (a: PlayerState, b: PlayerState) => { black: string; white: string } {
@@ -130,9 +130,9 @@ function makeAllocateTeamColors(
 }
 
 /**
- * Swiss Team pairing (FIDE C.04.6).
- * Each round is a single match between teams.
- */
+Swiss Team pairing (FIDE C.04.6).
+Each round is a single match between teams.
+*/
 function pair(
   players: Player[],
   rounds: CompletedRound[],

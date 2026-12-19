@@ -1,8 +1,8 @@
 /**
- * Structured trace events for pairing algorithm observability.
- *
- * @module
- */
+Structured trace events for pairing algorithm observability.
+
+@module
+*/
 
 // ---------------------------------------------------------------------------
 // Blossom algorithm events

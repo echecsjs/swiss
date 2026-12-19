@@ -321,8 +321,8 @@ describe('setPointersFromAncestor', () => {
 // ---------------------------------------------------------------------------
 
 /**
- * Build a Graph with `n` vertices and maximum edge weight `maxWeight`.
- */
+Build a Graph with `n` vertices and maximum edge weight `maxWeight`.
+*/
 function makeTestGraph(n: number, maxWeight: number): Graph {
   const graph = new Graph(n, DynamicUint.from(maxWeight));
   for (let index = 0; index < n; index++) graph.addVertex();
@@ -330,10 +330,10 @@ function makeTestGraph(n: number, maxWeight: number): Graph {
 }
 
 /**
- * Set a bidirectional edge weight between two vertices.
- * Internally edge weights are stored doubled; user-visible weight is halved.
- * Uses prepareVertexForWeightAdjustments to reset dual variables correctly.
- */
+Set a bidirectional edge weight between two vertices.
+Internally edge weights are stored doubled; user-visible weight is halved.
+Uses prepareVertexForWeightAdjustments to reset dual variables correctly.
+*/
 function setEdgeWeight(
   graph: Graph,
   u: number,
@@ -349,10 +349,10 @@ function setEdgeWeight(
 }
 
 /**
- * Initialize dual variables for all exposed vertices.
- * In bbpPairings, prepareVertexForWeightAdjustments sets dual = aboveMaxEdgeWeight >> 1.
- * Here we use the same approach — call it on each vertex before computeMatching.
- */
+Initialize dual variables for all exposed vertices.
+In bbpPairings, prepareVertexForWeightAdjustments sets dual = aboveMaxEdgeWeight >> 1.
+Here we use the same approach — call it on each vertex before computeMatching.
+*/
 function initializeDuals(graph: Graph): void {
   for (const rb of graph.rootBlossomPool) {
     rb.prepareVertexForWeightAdjustments(rb.baseVertex, graph);
@@ -360,10 +360,10 @@ function initializeDuals(graph: Graph): void {
 }
 
 /**
- * Read the matching result after putVerticesInMatchingOrder.
- * Returns an array where result[i] = j means vertex i is matched to vertex j,
- * and result[i] = i means vertex i is unmatched (self-loop).
- */
+Read the matching result after putVerticesInMatchingOrder.
+Returns an array where result[i] = j means vertex i is matched to vertex j,
+and result[i] = i means vertex i is unmatched (self-loop).
+*/
 function getMatching(graph: Graph): number[] {
   const result = Array.from<unknown, number>(
     { length: graph.vertices.length },
@@ -499,18 +499,18 @@ describe('Graph', () => {
 // ---------------------------------------------------------------------------
 
 /**
- * Normalize a matching result for comparison.
- * maxWeightMatching uses -1 for unmatched; MatchingComputer uses i (self).
- * This converts the self-loop convention to -1.
- */
+Normalize a matching result for comparison.
+maxWeightMatching uses -1 for unmatched; MatchingComputer uses i (self).
+This converts the self-loop convention to -1.
+*/
 function normalizeMatching(matching: number[]): number[] {
   return matching.map((m, index) => (m === index ? -1 : m));
 }
 
 /**
- * Compute total weight of a matching given edges.
- * Each pair (i, j) is counted once.
- */
+Compute total weight of a matching given edges.
+Each pair (i, j) is counted once.
+*/
 function totalWeight(
   matching: number[],
   edgeWeights: Map<string, number>,
@@ -531,9 +531,9 @@ function totalWeight(
 }
 
 /**
- * Build a MatchingComputer, set edges, compute, and return
- * the matching normalized to -1 for unmatched.
- */
+Build a MatchingComputer, set edges, compute, and return
+the matching normalized to -1 for unmatched.
+*/
 function computeViaMatchingComputer(
   vertexCount: number,
   edgeList: [number, number, number][],

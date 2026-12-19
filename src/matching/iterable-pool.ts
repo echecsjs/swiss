@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /**
- * IterablePool — fixed-capacity object pool with linked-list iteration.
- *
- * Matches the allocation/iteration semantics of bbpPairings'
- * utility::memory::IterablePool. Elements are allocated from a LIFO free
- * list and appended to a doubly-linked iteration list.
- *
- * @internal Not part of the public API.
- */
+IterablePool — fixed-capacity object pool with linked-list iteration.
+
+Matches the allocation/iteration semantics of bbpPairings'
+utility::memory::IterablePool. Elements are allocated from a LIFO free
+list and appended to a doubly-linked iteration list.
+
+@internal Not part of the public API.
+*/
 class IterablePool<T> {
   /**
   First allocated slot (visible or hidden), or -1 if none.
@@ -20,10 +20,10 @@ class IterablePool<T> {
   readonly #backward: Int32Array;
 
   /**
-   * Per-slot forward link. For iterable slots: next iterable slot index
-   * (-1 = end). For free slots: next free slot index (-1 = end).
-   * For hidden (allocated non-iterable) slots: next allocated slot index.
-   */
+  Per-slot forward link. For iterable slots: next iterable slot index
+  (-1 = end). For free slots: next free slot index (-1 = end).
+  For hidden (allocated non-iterable) slots: next allocated slot index.
+  */
   readonly #forward: Int32Array;
 
   /**

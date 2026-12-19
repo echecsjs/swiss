@@ -9,9 +9,9 @@ type ColorAllocator = (
 ) => { black: string; white: string };
 
 /**
- * Ranks players for lexicographic pairing (FIDE C.04.5 Article 1.2):
- * (1) score descending, (2) TPN ascending (original array index).
- */
+Ranks players for lexicographic pairing (FIDE C.04.5 Article 1.2):
+(1) score descending, (2) TPN ascending (original array index).
+*/
 function rankByScoreThenTPN(states: PlayerState[]): PlayerState[] {
   return [...states].toSorted((a, b) => {
     const scoreDiff = b.score - a.score;
@@ -20,14 +20,14 @@ function rankByScoreThenTPN(states: PlayerState[]): PlayerState[] {
 }
 
 /**
- * Assigns PAB (bye) for lexicographic pairing (FIDE C.04.5 Article 3.4).
- * Eligible candidates:
- *   1. Has not already received a bye or forfeit win (C2 — byeCount === 0)
- *   2. Lowest score
- *   3. Most matches played (rounds - unplayedRounds - byeCount)
- *   4. Largest TPN (highest original array index)
- * Returns undefined when player count is even.
- */
+Assigns PAB (bye) for lexicographic pairing (FIDE C.04.5 Article 3.4).
+Eligible candidates:
+  1. Has not already received a bye or forfeit win (C2 — byeCount === 0)
+  2. Lowest score
+  3. Most matches played (rounds - unplayedRounds - byeCount)
+  4. Largest TPN (highest original array index)
+Returns undefined when player count is even.
+*/
 function assignLexicographicBye(
   ranked: PlayerState[],
 ): PlayerState | undefined {
@@ -63,11 +63,11 @@ function assignLexicographicBye(
 }
 
 /**
- * Computes the FIDE identifier for a perfect matching (FIDE C.04.5 Art. 3.6).
- * A pair's "top member" is the player with the smaller TPN (original index).
- * The identifier: sort pairs by top-member TPN ascending, then concatenate
- * [all top TPNs, all bottom TPNs in corresponding pair order].
- */
+Computes the FIDE identifier for a perfect matching (FIDE C.04.5 Art. 3.6).
+A pair's "top member" is the player with the smaller TPN (original index).
+The identifier: sort pairs by top-member TPN ascending, then concatenate
+[all top TPNs, all bottom TPNs in corresponding pair order].
+*/
 function matchingIdentifier(matching: [PlayerState, PlayerState][]): number[] {
   // Orient each pair: first = smaller TPN (top), second = larger TPN (bottom).
   const oriented = matching.map(([a, b]) => {
@@ -83,9 +83,9 @@ function matchingIdentifier(matching: [PlayerState, PlayerState][]): number[] {
 }
 
 /**
- * Generates all perfect matchings of a sorted array of player states.
- * Each matching is an array of [PlayerState, PlayerState] pairs.
- */
+Generates all perfect matchings of a sorted array of player states.
+Each matching is an array of [PlayerState, PlayerState] pairs.
+*/
 function allPerfectMatchings(
   sorted: PlayerState[],
 ): [PlayerState, PlayerState][][] {
@@ -125,13 +125,13 @@ function compareIdentifiers(a: number[], b: number[]): number {
 }
 
 /**
- * Pairs the bracket using lexicographic FIDE-identifier order (FIDE C.04.5
- * Article 3.6). Returns the first perfect matching satisfying C1 (no rematches).
- *
- * The identifier for a matching is: sort pairs by top-member TPN ascending,
- * then list all top TPNs followed by all bottom TPNs in corresponding pair
- * order. Top member = smaller TPN in the pair.
- */
+Pairs the bracket using lexicographic FIDE-identifier order (FIDE C.04.5
+Article 3.6). Returns the first perfect matching satisfying C1 (no rematches).
+
+The identifier for a matching is: sort pairs by top-member TPN ascending,
+then list all top TPNs followed by all bottom TPNs in corresponding pair
+order. Top member = smaller TPN in the pair.
+*/
 function pairBracket(
   bracket: PlayerState[],
   allocateColors: ColorAllocator,
@@ -156,12 +156,12 @@ function pairBracket(
 }
 
 /**
- * Pairs all score groups from highest to lowest, pulling upfloaters from the
- * next score group when the current group has an odd number of players.
- *
- * For v1, upfloaters are the highest-TPN players pulled from the next group
- * (minimum number needed to make the current bracket even).
- */
+Pairs all score groups from highest to lowest, pulling upfloaters from the
+next score group when the current group has an odd number of players.
+
+For v1, upfloaters are the highest-TPN players pulled from the next group
+(minimum number needed to make the current bracket even).
+*/
 function pairAllBrackets(
   toBePaired: PlayerState[],
   allocateColors: ColorAllocator,
